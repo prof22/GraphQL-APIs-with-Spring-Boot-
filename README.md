@@ -1,82 +1,121 @@
-# Bank Account Management System – GraphQL API
+# 🏦 Bank Account Management System -- GraphQL API
 
-A simple **Bank Account Management** backend built with **Spring Boot 3** + **GraphQL** (using `spring-boot-starter-graphql`).
+A simple **Bank Account Management Backend** built with **Spring Boot
+3** and **GraphQL** using `spring-boot-starter-graphql`.
 
-Features:
-- Query all bank accounts
-- Query single account by ID
-- Create new account
-- Update balance and/or owner name (partial updates)
-- Delete account
-- In-memory storage (easy to extend to JPA/PostgreSQL/H2)
+This project is perfect as: - 📘 A learning project - 🚀 A GraphQL
+starter template - 💼 An interview/demo project
 
-Perfect as a learning project, GraphQL starter template, or interview demo.
+------------------------------------------------------------------------
 
-## Tech Stack
+## ✨ Features
 
-- Java 17
-- Spring Boot 3.2+
-- GraphQL (Spring GraphQL)
-- Maven
-- In-memory data (List) – no external database required
+-   ✅ Query all bank accounts\
+-   ✅ Query a single account by ID\
+-   ✅ Create a new account\
+-   ✅ Update account (partial updates supported)\
+-   ✅ Delete an account\
+-   ✅ In-memory storage (easy to extend to JPA / PostgreSQL / H2)
 
-## Project Structure
+------------------------------------------------------------------------
 
+## 🛠 Tech Stack
 
-bank-account-graphql/
-├── src/
-│   ├── main/
-│   │   ├── java/com/example/
-│   │   │   ├── BankAccountGraphqlApplication.java     ← Main class
-│   │   │   ├── model/
-│   │   │   │   ├── BankAccount.java
-│   │   │   │   ├── CreateAccountInput.java
-│   │   │   │   └── UpdateAccountInput.java
-│   │   │   ├── service/
-│   │   │   │   └── BankAccountService.java
-│   │   │   └── resolver/
-│   │   │       └── BankAccountResolver.java
-│   │   └── resources/
-│   │       ├── application.properties
-│   │       └── graphql/
-│   │           └── schema.graphqls                     ← GraphQL schema
-│   └── test/
-└── pom.xml
+-   **Java 17**
+-   **Spring Boot 3.2+**
+-   **Spring GraphQL**
+-   **Maven**
+-   **In-memory List storage**
 
+------------------------------------------------------------------------
 
+## 📁 Project Structure
 
-## Getting Started
+    bank-account-graphql/
+    ├── src/
+    │   ├── main/
+    │   │   ├── java/com/example/
+    │   │   │   ├── BankAccountGraphqlApplication.java
+    │   │   │   ├── model/
+    │   │   │   │   ├── BankAccount.java
+    │   │   │   │   ├── CreateAccountInput.java
+    │   │   │   │   └── UpdateAccountInput.java
+    │   │   │   ├── service/
+    │   │   │   │   └── BankAccountService.java
+    │   │   │   └── resolver/
+    │   │   │       └── BankAccountResolver.java
+    │   │   └── resources/
+    │   │       ├── application.properties
+    │   │       └── graphql/
+    │   │           └── schema.graphqls
+    │   └── test/
+    └── pom.xml
 
-### Prerequisites
+------------------------------------------------------------------------
 
-- Java 17+
-- Maven 3.6+
-- Git
-- (Optional) IntelliJ IDEA / VS Code / Eclipse
+## 🚀 Getting Started
 
-### Clone & Run
+### 📌 Prerequisites
 
-```bash
-# Clone the repo
+-   Java 17+
+-   Maven 3.6+
+-   Git
+
+------------------------------------------------------------------------
+
+### 🔄 Clone & Run
+
+``` bash
 git clone https://github.com/YOUR-USERNAME/bank-account-graphql.git
 cd bank-account-graphql
-
-# Build & run
 mvn clean install
 mvn spring-boot:run
+```
 
-# Or directly from IDE: run BankAccountGraphqlApplication.main()
+Or run directly from your IDE:
 
+    BankAccountGraphqlApplication.main()
 
-The server starts on: http://localhost:8080GraphQL endpoint: http://localhost:8080/graphql(Optional) Interactive GraphiQL UI:
-Add to src/main/resources/application.properties:
+------------------------------------------------------------------------
 
-properties
+## 🌐 Application URLs
 
+  Service                  URL
+  ------------------------ --------------------------------
+  Base URL                 http://localhost:8080
+  GraphQL Endpoint         http://localhost:8080/graphql
+  GraphiQL UI (optional)   http://localhost:8080/graphiql
+
+------------------------------------------------------------------------
+
+## 🧪 Enable GraphiQL (Optional)
+
+Add this to:
+
+    src/main/resources/application.properties
+
+``` properties
 spring.graphql.graphiql.enabled=true
+```
 
-Then open: http://localhost:8080/graphiqlAPI Examples (GraphQL)All requests → POST http://localhost:8080/graphql1. Create Accountjson
+Then open:
 
+    http://localhost:8080/graphiql
+
+------------------------------------------------------------------------
+
+# 📬 API Examples (GraphQL)
+
+All requests:
+
+    POST http://localhost:8080/graphql
+    Content-Type: application/json
+
+------------------------------------------------------------------------
+
+## 1️⃣ Create Account
+
+``` json
 {
   "query": "mutation CreateAccount($input: CreateAccountInput!) { createAccount(input: $input) { id accountNumber balance ownerName } }",
   "variables": {
@@ -87,57 +126,76 @@ Then open: http://localhost:8080/graphiqlAPI Examples (GraphQL)All requests → 
     }
   }
 }
+```
 
-2. Get All Accountsjson
+------------------------------------------------------------------------
 
+## 2️⃣ Get All Accounts
+
+``` json
 {
   "query": "query { accounts { id accountNumber balance ownerName } }"
 }
+```
 
-3. Get One Accountjson
+------------------------------------------------------------------------
 
+## 3️⃣ Get One Account
+
+``` json
 {
   "query": "query GetAccount($id: ID!) { account(id: $id) { id accountNumber balance ownerName } }",
-  "variables": { "id": "550e8400-e29b-41d4-a716-446655440000" }
-}
-
-4. Update Balance (partial)json
-
-{
-  "query": "mutation UpdateBalance($id: ID!, $input: UpdateAccountInput!) { updateAccount(id: $id, input: $input) { id balance ownerName } }",
   "variables": {
-    "id": "replace-with-real-uuid",
-    "input": { "balance": 45000.00 }
+    "id": "550e8400-e29b-41d4-a716-446655440000"
   }
 }
+```
 
-5. Delete Accountjson
+------------------------------------------------------------------------
 
+## 4️⃣ Update Account (Partial Update)
+
+``` json
+{
+  "query": "mutation UpdateAccount($id: ID!, $input: UpdateAccountInput!) { updateAccount(id: $id, input: $input) { id balance ownerName } }",
+  "variables": {
+    "id": "replace-with-real-uuid",
+    "input": {
+      "balance": 45000.00
+    }
+  }
+}
+```
+
+------------------------------------------------------------------------
+
+## 5️⃣ Delete Account
+
+``` json
 {
   "query": "mutation DeleteAccount($id: ID!) { deleteAccount(id: $id) }",
-  "variables": { "id": "replace-with-real-uuid" }
+  "variables": {
+    "id": "replace-with-real-uuid"
+  }
 }
+```
 
-Testing with Postman / Insomnia / AltairMethod: POST
-URL: http://localhost:8080/graphql
-Header: Content-Type: application/json
-Body: paste any of the JSON examples above
+------------------------------------------------------------------------
 
-Common mistake: typing /graphq instead of /graphql → results in 404Next Steps / Possible ImprovementsReplace in-memory List with JPA + H2/PostgreSQL/MySQL
-Add input validation (@Valid, Bean Validation)
-Add proper error handling (GraphQL GraphQLError, custom exceptions)
-Add authentication (JWT / OAuth2 / Basic Auth)
-Add pagination & filtering for accounts query
-Add unit & integration tests (@SpringBootTest, GraphQlTester)
-Add OpenAPI / GraphQL schema documentation export
-Dockerize the app
+## 🤝 Contributing
 
-ContributingFeel free to fork, open issues, or submit PRs!Fork the repo
-Create feature branch (git checkout -b feature/amazing-feature)
-Commit changes (git commit -m 'Add amazing feature')
-Push (git push origin feature/amazing-feature)
-Open Pull Request
+``` bash
+git checkout -b feature/amazing-feature
+git commit -m "Add amazing feature"
+git push origin feature/amazing-feature
+```
 
-LicenseMIT License – feel free to use for learning, personal projects, or interviews.Happy coding! 
+------------------------------------------------------------------------
 
+## 📄 License
 
+This project is licensed under the **MIT License**.
+
+------------------------------------------------------------------------
+
+⭐ If you like this project, give it a star!
