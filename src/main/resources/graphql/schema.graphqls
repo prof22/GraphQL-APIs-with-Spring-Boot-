@@ -1,0 +1,28 @@
+type Query {
+    accounts: [BankAccount]
+    account(id: ID!): BankAccount
+}
+
+type Mutation {
+    createAccount(input: CreateAccountInput!): BankAccount
+    updateAccount(id: ID!, input: UpdateAccountInput!): BankAccount
+    deleteAccount(id: ID!): Boolean
+}
+
+type BankAccount {
+    id: ID!
+    accountNumber: String!
+    balance: Float!
+    ownerName: String!
+}
+
+input CreateAccountInput {
+    accountNumber: String!
+    balance: Float!
+    ownerName: String!
+}
+
+input UpdateAccountInput {
+    balance: Float
+    ownerName: String
+}
